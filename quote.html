@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Request a Quote | Bedrock Property Services</title>
+  <meta name="description" content="Request a property cleaning and care quote from Bedrock Property Services in Abuja.">
+  <meta name="theme-color" content="#0A110F">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_NG">
+  <meta property="og:site_name" content="Bedrock Property Services">
+  <meta property="og:title" content="Request a Quote | Bedrock Property Services">
+  <meta property="og:description" content="Request a property cleaning and care quote from Bedrock Property Services in Abuja.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Request a Quote | Bedrock Property Services">
+  <meta name="twitter:description" content="Request a property cleaning and care quote from Bedrock Property Services in Abuja.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%230A110F'/><text x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='42' font-weight='700' fill='%23C9A24D'>B</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Bedrock Property Services, home">
+      <strong>BEDROCK</strong>
+      <span>Property Services</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="process.html">Process</a>
+      <a href="quote.html" aria-current="page">Get a quote</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section id="book" class="book">
+  <div class="wrap">
+    <div>
+      <p class="label">Request a quote</p>
+      <h2>Tell us about your property</h2>
+      <p class="section-sub">Share a few details and we prepare a message for you to send on WhatsApp. We respond with a price and the earliest available date.</p>
+      <p class="contact"><span class="label">WhatsApp</span><strong id="contact-line">+234 913 088 6052</strong></p>
+    </div>
+    <div class="card">
+      <form id="quote-form" novalidate>
+        <div class="fields">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="f-type">Type of property</label><select id="f-type" name="type" required><option>Airbnb or short-let</option><option>Apartment</option><option>House</option><option>Other</option></select></div>
+          <div class="field"><label for="f-service">Service</label><select id="f-service" name="service" required><option>Apartment turnover cleaning</option><option>Deep cleaning</option><option>Bin and waste service</option><option>Compound and outdoor upkeep</option><option>Not sure yet</option></select></div>
+          <div class="field"><label for="f-area">Area in Abuja</label><input id="f-area" name="area" type="text" placeholder="For example, Life Camp or Gwarinpa" required></div>
+          <div class="field"><label for="f-size">Size of the place</label><input id="f-size" name="size" type="text" placeholder="For example, 2 bedrooms"></div>
+          <div class="field"><label for="f-date">Preferred date</label><input id="f-date" name="date" type="date"></div>
+          <div class="field full"><label for="f-notes">Anything we should know</label><textarea id="f-notes" name="notes" placeholder="Guest checkout time, access arrangements, how often you need us"></textarea></div>
+        </div>
+        <div class="form-actions"><button class="btn btn-primary" type="submit" id="f-submit">Prepare my request</button></div>
+      </form>
+      <div class="out" id="out" hidden>
+        <p>Your request is ready. Send it to us on WhatsApp.</p>
+        <pre id="msg"></pre>
+        <div class="row">
+          <a class="btn btn-primary" id="wa-link" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+          <button class="btn btn-ghost" type="button" id="copy-btn">Copy message</button>
+          <span id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Bedrock Property Services</span>
+    <span>Cleaning and waste management, Abuja, Nigeria</span>
+  </div>
+</footer>
+<script src="js/quote.js" defer></script>
+</body>
+</html>
