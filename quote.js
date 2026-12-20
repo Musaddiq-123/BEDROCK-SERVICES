@@ -1,12 +1,10 @@
 
 (function () {
-  var WHATSAPP_NUMBER = "2349130886052";
+  var FORMSPREE_URL = "https://formspree.io/f/xaejpqzr";
 
   var form = document.getElementById("quote-form");
   var out = document.getElementById("out");
   var msg = document.getElementById("msg");
-  var copyBtn = document.getElementById("copy-btn");
-  var waLink = document.getElementById("wa-link");
   var status = document.getElementById("copy-status");
   var submitBtn = document.getElementById("f-submit");
 
@@ -15,83 +13,55 @@
 
     if (!form.reportValidity()) return;
 
-    var get = function (id) {
-      return document.getElementById(id).value.trim();
-    };
-
-    var data = {
-      name: get("f-name"),
-      type: get("f-type"),
-      service: get("f-service"),
-      area: get("f-area"),
-      size: get("f-size"),
-      date: get("f-date"),
-      notes: get("f-notes")
-    };
-
-    var lines = [
-      "Hello Bedrock Property Services, I would like a quote.",
-      "",
-      "Name: " + data.name,
-      "Property: " + data.type,
-      "Service: " + data.service,
-      "Area: " + data.area,
-      "Size: " + (data.size || "Not provided"),
-      "Preferred date: " + (data.date || "Not provided"),
-      "Notes: " + (data.notes || "None")
-    ];
-
-    var text = lines.join("\n");
-
     submitBtn.disabled = true;
-    submitBtn.textContent = "Sending request...";
+    submitBtn.textContent = "Sending quote...";
     status.textContent = "";
-    out.hidden = false;
-    msg.textContent = text;
 
     try {
-      var response = await fetch("/api/quote", {
+      var response = await fetch(FORMSPREE_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
+        body: new FormData(form),
+        headers: {
+          "Accept": "application/json"
+        }
       });
 
       var result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Submission failed.");
+        throw new Error(
+          result.errors
+            ? result.errors.map(function (item) {
+                return item.message;
+              }).join(", ")
+            : "Submission failed."
+        );
       }
 
-      waLink.href =
-        "https://wa.me/" + WHATSAPP_NUMBER +
-        "?text=" + encodeURIComponent(text);
+      out.hidden = false;
+      out.querySelector("p").textContent =
+        "Thank you! Your quote request has been sent successfully. Bedrock Property Services will contact you soon.";
 
-      status.textContent =
-        "Email: " + (result.emailSent ? "Sent" : "Not sent") +
-        " | WhatsApp: " + (result.whatsappSent ? "Sent" : "Not sent");
+      msg.hidden = true;
+      document.getElementById("wa-link").hidden = true;
+      document.getElementById("copy-btn").hidden = true;
 
-      if (result.emailSent && result.whatsappSent) {
-        status.textContent += " | Your request was submitted successfully.";
-        form.reset();
-      }
+      status.textContent = "";
+      form.reset();
+
+      out.scrollIntoView({ block: "nearest" });
 
     } catch (error) {
-      status.textContent =
-        "We couldn't complete your request. Please try again.";
+      out.hidden = false;
+      out.querySelector("p").textContent =
+        "Sorry, your request could not be sent. Please try again.";
+
+      status.textContent = error.message;
+      out.scrollIntoView({ block: "nearest" });
+
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = "Prepare my request";
-      out.scrollIntoView({ block: "nearest" });
     }
-  });
-
-  copyBtn.addEventListener("click", function () {
-    navigator.clipboard.writeText(msg.textContent)
-      .then(function () {
-        status.textContent = "Copied.";
-      })
-      .catch(function () {
-        status.textContent = "Please select and copy the message.";
-      });
   });
 })();
