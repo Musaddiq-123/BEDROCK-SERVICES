@@ -4,16 +4,25 @@
   var TEMPLATE_ID = "template_8k1l2yg";
   var PUBLIC_KEY = "mNLEHHUx5SXLixM41";
 
-  emailjs.init({
-    publicKey: PUBLIC_KEY
-  });
-
   var form = document.getElementById("quote-form");
   var out = document.getElementById("out");
+
+  if (!form || !out) {
+    console.error("Quote form or output section not found.");
+    return;
+  }
+
+  if (!window.emailjs) {
+    console.error("EmailJS library has not loaded.");
+    alert("Email service failed to load. Please refresh and try again.");
+    return;
+  }
+
+  emailjs.init({ publicKey: PUBLIC_KEY });
+
   var status = document.getElementById("copy-status");
   var message = out.querySelector("p");
   var submitBtn = form.querySelector('[type="submit"]');
-  var originalButtonText = submitBtn.textContent;
 
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -25,13 +34,14 @@
 
     out.hidden = false;
     message.textContent = "Sending your quote request...";
-    status.textContent = "";
+
+    if (status) status.textContent = "";
 
     try {
       await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form);
 
       message.textContent =
-        "Thank you! Your quote request has been sent successfully. Bedrock Property Services will contact you soon.";
+        "Your quote request has been sent successfully. Bedrock Property Services will contact you soon.";
 
       form.reset();
 
@@ -39,14 +49,17 @@
       console.error("EmailJS error:", error);
 
       message.textContent =
-        "Sorry, your request could not be sent. Please try again.";
+        "Your request could not be sent.";
 
-      status.textContent = "Please try again later.";
+      if (status) {
+        status.textContent =
+          error.text || error.message || "Check the browser console for the error.";
+      }
+
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Quote";
+      out.scrollIntoView({ block: "nearest" });
     }
-
-    submitBtn.disabled = false;
-    submitBtn.textContent = originalButtonText;
-
-    out.scrollIntoView({ block: "nearest" });
   });
 })();
