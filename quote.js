@@ -1,67 +1,52 @@
 
 (function () {
+  var SERVICE_ID = "service_ieveg9r";
+  var TEMPLATE_ID = "template_8k1l2yg";
+  var PUBLIC_KEY = "mNLEHHUx5SXLixM41";
+
+  emailjs.init({
+    publicKey: PUBLIC_KEY
+  });
+
   var form = document.getElementById("quote-form");
-  var button = document.getElementById("f-submit");
   var out = document.getElementById("out");
   var status = document.getElementById("copy-status");
-
-  if (!form) {
-    console.error("Bedrock quote form not found.");
-    return;
-  }
+  var message = out.querySelector("p");
+  var submitBtn = form.querySelector('[type="submit"]');
+  var originalButtonText = submitBtn.textContent;
 
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
 
     if (!form.reportValidity()) return;
 
-    button.disabled = true;
-    button.textContent = "Sending...";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
 
     out.hidden = false;
-    out.querySelector("p").textContent = "Sending your request...";
+    message.textContent = "Sending your quote request...";
+    status.textContent = "";
 
     try {
-      var response = await fetch(
-        "https://formspree.io/f/xaejpqzr",
-        {
-          method: "POST",
-          body: new FormData(form),
-          headers: {
-            Accept: "application/json"
-          }
-        }
-      );
+      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form);
 
-      var result = await response.json();
+      message.textContent =
+        "Thank you! Your quote request has been sent successfully. Bedrock Property Services will contact you soon.";
 
-      if (!response.ok) {
-        throw new Error(
-          result.errors
-            ? result.errors.map(function (e) {
-                return e.message;
-              }).join(", ")
-            : "Formspree rejected the submission."
-        );
-      }
-
-      out.querySelector("p").textContent =
-        "Thank you! Your quote has been submitted successfully.";
-
-      status.textContent = "";
       form.reset();
 
     } catch (error) {
-      out.querySelector("p").textContent =
-        "Your quote could not be sent.";
+      console.error("EmailJS error:", error);
 
-      status.textContent = error.message;
-      console.error("Bedrock form error:", error);
+      message.textContent =
+        "Sorry, your request could not be sent. Please try again.";
 
-    } finally {
-      button.disabled = false;
-      button.textContent = "Prepare my request";
-      out.scrollIntoView({ block: "nearest" });
+      status.textContent = "Please try again later.";
     }
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalButtonText;
+
+    out.scrollIntoView({ block: "nearest" });
   });
 })();
